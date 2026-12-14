@@ -1,0 +1,22 @@
+=== qbench v8.0.2 夜巡基线（median of 15 reps × 30 iters）===
+BENCH|bcast_add_512x256+b1x256|min=1.0117 ms med=1.0171 ms|spread=33% [噪]
+BENCH|bcast_mul_512x256*b1x256|min=1.0205 ms med=1.0268 ms|spread=20%
+BENCH|fused_linear_relu_512x256x256|min=1.0537 ms med=1.0597 ms|spread=42% [噪]
+BENCH|softmax_512x256|min=0.2722 ms med=0.3257 ms|spread=227% [噪]
+BENCH|transpose_512x256|min=1.5032 ms med=1.5072 ms|spread=8%
+BENCH|concat_2x64x256|min=0.2698 ms med=0.2811 ms|spread=218% [噪]
+BENCH|pow2_512x256|min=0.6130 ms med=0.6186 ms|spread=73% [噪]
+BENCH|gemm_512|min=1.8658 ms med=1.8967 ms|spread=86% [噪]
+BENCH|matmul_op_512x256x256|min=0.4606 ms med=0.4649 ms|spread=77% [噪]
+BENCH|layernorm_512x256|min=0.1358 ms med=0.1698 ms|spread=456% [噪]
+=== qbench v8.0.2 夜巡基线（median of 15 reps × 30 iters）===
+BENCH|bcast_add_512x256+b1x256|min=0.0492 ms med=0.0498 ms|spread=4%
+BENCH|bcast_mul_512x256*b1x256|min=0.0491 ms med=0.0494 ms|spread=3%
+BENCH|fused_linear_relu_512x256x256|min=0.8892 ms med=0.9000 ms|spread=532% [噪]
+BENCH|softmax_512x256|min=0.2686 ms med=0.2877 ms|spread=69% [噪]
+BENCH|transpose_512x256|min=0.2082 ms med=0.2139 ms|spread=31% [噪]
+BENCH|concat_2x64x256|min=0.0176 ms med=0.0201 ms|spread=41% [噪]
+BENCH|pow2_512x256|min=0.0666 ms med=0.0669 ms|spread=27%
+BENCH|gemm_512|min=1.8789 ms med=1.9328 ms|spread=20%
+BENCH|matmul_op_512x256x256|min=0.4686 ms med=0.4831 ms|spread=27%
+BENCH|layernorm_512x256|min=0.1374 ms med=0.1386 ms|spread=46% [噪]

@@ -1,0 +1,8 @@
+.build/
+*.o
+*.d
+*.so
+tests/test_*
+tests/focused/test_*
+bench/bench
+__pycache__/

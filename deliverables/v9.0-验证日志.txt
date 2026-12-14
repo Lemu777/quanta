@@ -1,0 +1,293 @@
+=== ASAN ===
+make clean
+make[1]: Entering directory '/workspace/quanta'
+rm -rf src/q_autograd.o src/q_blockquant.o src/q_ckpt.o src/q_cpuinfo.o src/q_gemm.o src/q_generate.o src/q_io.o src/q_layers.o src/q_loss.o src/q_memory.o src/q_metrics.o src/q_nnquant.o src/q_ops.o src/q_optim.o src/q_pyapi.o src/q_quant.o src/q_random.o src/q_research.o src/q_technical.o src/q_tensor.o src/q_train.o src/q_version.o src/q_autograd.d src/q_blockquant.d src/q_ckpt.d src/q_cpuinfo.d src/q_gemm.d src/q_generate.d src/q_io.d src/q_layers.d src/q_loss.d src/q_memory.d src/q_metrics.d src/q_nnquant.d src/q_ops.d src/q_optim.d src/q_pyapi.d src/q_quant.d src/q_random.d src/q_research.d src/q_technical.d src/q_tensor.d src/q_train.d src/q_version.d libquanta.so tests/bench_fusion tests/test_adversarial tests/test_attn tests/test_attn_chunked tests/test_autograd_audit tests/test_autograd tests/test_batch tests/test_blockquant tests/test_determinism tests/test_device tests/test_e2e tests/test_edge tests/test_finance tests/test_finance_ops tests/test_fusion tests/test_gemm_audit tests/test_generate tests/test_generate_int8 tests/test_grad_determinism tests/test_io tests/test_kan tests/test_kvcache_int8 tests/test_large_model tests/test_layers tests/test_longctx tests/test_loss tests/test_matmul tests/test_memory tests/test_mmap_weights tests/test_mt_consistency tests/test_newops tests/test_nnquant tests/test_novel tests/test_optim tests/test_quant tests/test_reduce_grad tests/test_research tests/test_seq_trainer tests/test_sequential tests/test_tensor tests/test_version tests/focused/test_attn_dbg tests/focused/test_avg_dbg tests/focused/test_dnp_debug tests/focused/test_gn_debug tests/focused/test_in_dbg tests/focused/test_rank_dbg  build
+make[1]: Leaving directory '/workspace/quanta'
+make CFLAGS="-O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer" LDLIBS="-lm -fopenmp -fsanitize=address" all engine
+make[1]: Entering directory '/workspace/quanta'
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_autograd.c -o src/q_autograd.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_blockquant.c -o src/q_blockquant.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_ckpt.c -o src/q_ckpt.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_cpuinfo.c -o src/q_cpuinfo.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_gemm.c -o src/q_gemm.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_generate.c -o src/q_generate.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_io.c -o src/q_io.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_layers.c -o src/q_layers.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_loss.c -o src/q_loss.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_memory.c -o src/q_memory.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_metrics.c -o src/q_metrics.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_nnquant.c -o src/q_nnquant.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_ops.c -o src/q_ops.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_optim.c -o src/q_optim.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_pyapi.c -o src/q_pyapi.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_quant.c -o src/q_quant.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_random.c -o src/q_random.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_research.c -o src/q_research.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_technical.c -o src/q_technical.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_tensor.c -o src/q_tensor.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_train.c -o src/q_train.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer -c src/q_version.c -o src/q_version.o
+cc -shared -o libquanta.so src/q_autograd.o src/q_blockquant.o src/q_ckpt.o src/q_cpuinfo.o src/q_gemm.o src/q_generate.o src/q_io.o src/q_layers.o src/q_loss.o src/q_memory.o src/q_metrics.o src/q_nnquant.o src/q_ops.o src/q_optim.o src/q_pyapi.o src/q_quant.o src/q_random.o src/q_research.o src/q_technical.o src/q_tensor.o src/q_train.o src/q_version.o -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/bench_fusion.c -o tests/bench_fusion -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_adversarial.c -o tests/test_adversarial -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_attn.c -o tests/test_attn -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_attn_chunked.c -o tests/test_attn_chunked -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_autograd_audit.c -o tests/test_autograd_audit -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_autograd.c -o tests/test_autograd -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_batch.c -o tests/test_batch -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_blockquant.c -o tests/test_blockquant -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_determinism.c -o tests/test_determinism -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_device.c -o tests/test_device -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_e2e.c -o tests/test_e2e -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_edge.c -o tests/test_edge -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_finance.c -o tests/test_finance -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_finance_ops.c -o tests/test_finance_ops -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_fusion.c -o tests/test_fusion -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_gemm_audit.c -o tests/test_gemm_audit -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_generate.c -o tests/test_generate -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_generate_int8.c -o tests/test_generate_int8 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_grad_determinism.c -o tests/test_grad_determinism -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_io.c -o tests/test_io -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_kan.c -o tests/test_kan -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_kvcache_int8.c -o tests/test_kvcache_int8 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_large_model.c -o tests/test_large_model -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_layers.c -o tests/test_layers -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_longctx.c -o tests/test_longctx -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_loss.c -o tests/test_loss -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_matmul.c -o tests/test_matmul -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_memory.c -o tests/test_memory -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_mmap_weights.c -o tests/test_mmap_weights -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_mt_consistency.c -o tests/test_mt_consistency -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_newops.c -o tests/test_newops -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_nnquant.c -o tests/test_nnquant -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_novel.c -o tests/test_novel -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_optim.c -o tests/test_optim -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_quant.c -o tests/test_quant -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_reduce_grad.c -o tests/test_reduce_grad -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_research.c -o tests/test_research -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_seq_trainer.c -o tests/test_seq_trainer -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_sequential.c -o tests/test_sequential -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_tensor.c -o tests/test_tensor -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tests/test_version.c -o tests/test_version -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tools/qselfcheck.c  -o .build/bin/bed1 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tools/qselfcheck2.c -o .build/bin/bed2 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tools/qselfcheck3.c -o .build/bin/bed3 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tools/qselfcheck4.c -o .build/bin/bed4 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tools/qselfcheck5.c -o .build/bin/bed5 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=address -fno-omit-frame-pointer tools/qgate6.c -o .build/bin/bed6 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=address
+make[1]: Leaving directory '/workspace/quanta'
+=== ASAN bed6 adx ===
+=== ASAN bed6 div-inf ===
+quanta[WARN]: 反向后检测到非有限梯度 @ op=0 (可训练输入)，前向已产 NaN/Inf，继续训练会污染权重；QUANTA_NAN_POLICY=2 可中止
+=== ASAN bed6 divs-inf ===
+quanta[WARN]: 反向后检测到非有限梯度 @ op=0 (可训练输入)，前向已产 NaN/Inf，继续训练会污染权重；QUANTA_NAN_POLICY=2 可中止
+=== ASAN bed6 sqrt-inf ===
+quanta[WARN]: 反向后检测到非有限梯度 @ op=0 (可训练输入)，前向已产 NaN/Inf，继续训练会污染权重；QUANTA_NAN_POLICY=2 可中止
+quanta[WARN]: 反向后检测到非有限梯度 @ op=0 (可训练输入)，前向已产 NaN/Inf，继续训练会污染权重；QUANTA_NAN_POLICY=2 可中止
+=== ASAN bed6 log-grad ===
+=== ASAN bed6 cumsum-fanout ===
+=== ASAN bed6 cumprod-nan ===
+quanta[WARN]: 反向后检测到非有限梯度 @ op=0 (可训练输入)，前向已产 NaN/Inf，继续训练会污染权重；QUANTA_NAN_POLICY=2 可中止
+=== ASAN bed6 qbq-nonfinite ===
+=== ASAN bed6 nnq-int8 ===
+=== ASAN bed6 nan-gate ===
+=== ASAN bed6 bn-eval-grad ===
+=== ASAN bed6 maxmin-nan ===
+quanta[WARN]: 反向后检测到非有限梯度 @ op=0 (可训练输入)，前向已产 NaN/Inf，继续训练会污染权重；QUANTA_NAN_POLICY=2 可中止
+=== ASAN bed6 cs-exact ===
+=== ASAN bed6 quantile-domain ===
+quanta[ERROR]: q_cross_section_quantile q=1 须落在 (0,1)
+quanta[ERROR]: q_cross_section_quantile q=nan 须落在 (0,1)
+=== ASAN bed6 attn-degen ===
+=== ASAN bed6 tech-policy ===
+=== ASAN bed6 u-policies ===
+quanta[WARN]: 反向后检测到非有限梯度 @ op=0 (可训练输入)，前向已产 NaN/Inf，继续训练会污染权重；QUANTA_NAN_POLICY=2 可中止
+quanta[ERROR]: q_dropout p=1 须落在 [0,1)（p=1 会让反向 0*inf=NaN）
+quanta[ERROR]: q_dropout p=1.5 须落在 [0,1)（p=1 会让反向 0*inf=NaN）
+quanta[ERROR]: q_dropout p=-0.1 须落在 [0,1)（p=1 会让反向 0*inf=NaN）
+quanta[ERROR]: q_alpha_dropout p=1 须落在 [0,1)
+quanta[ERROR]: q_dropout2d p=1 须落在 [0,1)
+=== ASAN bed6 loss3d-afd ===
+=== ASAN bed6 cumsum-neg ===
+=== ASAN bed6 concat-bad-dim ===
+quanta[ERROR]: q_concat dim=99 越界（ndim=2）
+quanta[ERROR]: q_concat n=0 非法
+=== ASAN bed6 reshape-ndim ===
+quanta[ERROR]: tensor_reshape 非法 ndim=20（需 0..8）
+=== ASAN bed6 mean-axes ===
+quanta[ERROR]: q_mean axes[0]=99 越界（ndim=2）
+quanta[ERROR]: q_sum axes[0]=5 越界（ndim=2）
+=== ASAN bed6 onehot-overflow ===
+quanta[ERROR]: q_one_hot n*depth=2147488281 超 int 元素上限
+=== ASAN bed6 bn-runstats ===
+quanta[ERROR]: q_batchnorm1d gamma/beta/统计量长度须 >= C=6
+=== ASAN bed6 mha-h0 ===
+quanta[ERROR]: mha 需要 D>=1、H>=1 且 H 整除 D（D=64 H=0）
+quanta[ERROR]: mha 需要 D>=1、H>=1 且 H 整除 D（D=64 H=5）
+=== ASAN bed6 chunked-c0 ===
+quanta[ERROR]: gen_attention_chunked 参数非法（Tq=2 Tk=2 d=2 C=0）
+=== ASAN bed6 loss3d ===
+=== ASAN bed6 cross-dim8 ===
+quanta[ERROR]: q_drawdown dim 越界（nd=8）
+=== ASAN bed6 fa-kvn ===
+quanta[ERROR]: flash_attn 目前要求 Q/K/V 序列长一致（N=10, K=2, V=2；cross-attn 尚未实现）
+=== ASAN bed6 bigshape ===
+quanta[ERROR]: tensor_create 元素数溢出 int（shape 累乘超 2147483647，ndim=2）
+=== ASAN bed6 where-bcast ===
+=== ASAN bed6 sqdiff-bcast ===
+=== ASAN bed6 gemm-kparts ===
+=== ASAN bed6 conv1d-viewW ===
+=== ASAN bed6 flip-view ===
+=== ASAN bed6 conv1d-pair ===
+=== ASAN bed6 gn-view ===
+=== ASAN bed6 copy-view ===
+=== ASAN bed6 dropout2d-view ===
+=== ASAN bed6 label-smooth ===
+quanta[ERROR]: q_label_smooth num_classes=0 须为正
+quanta[ERROR]: q_label_smooth smoothing=1 须落在 [0,1)
+quanta[ERROR]: q_label_smooth smoothing=-0.2 须落在 [0,1)
+=== ASAN bed6 crop-zero ===
+quanta[ERROR]: tensor_view shape[0]=0 非正
+=== ASAN bed6 ctor-guards ===
+quanta[ERROR]: trainer_new 参数非法（m/o/X/Y 为空或尺寸<=0）
+quanta[ERROR]: optim_create 参数 #0 为空或无数据
+=== ASAN bed6 gemm-double ===
+ASAN: ALL TESTS + bed6(模式表由床自报) CLEAN (memory-error gate)
+ASAN_RC=0
+=== UBSAN ===
+make clean
+make[1]: Entering directory '/workspace/quanta'
+rm -rf src/q_autograd.o src/q_blockquant.o src/q_ckpt.o src/q_cpuinfo.o src/q_gemm.o src/q_generate.o src/q_io.o src/q_layers.o src/q_loss.o src/q_memory.o src/q_metrics.o src/q_nnquant.o src/q_ops.o src/q_optim.o src/q_pyapi.o src/q_quant.o src/q_random.o src/q_research.o src/q_technical.o src/q_tensor.o src/q_train.o src/q_version.o src/q_autograd.d src/q_blockquant.d src/q_ckpt.d src/q_cpuinfo.d src/q_gemm.d src/q_generate.d src/q_io.d src/q_layers.d src/q_loss.d src/q_memory.d src/q_metrics.d src/q_nnquant.d src/q_ops.d src/q_optim.d src/q_pyapi.d src/q_quant.d src/q_random.d src/q_research.d src/q_technical.d src/q_tensor.d src/q_train.d src/q_version.d libquanta.so tests/bench_fusion tests/test_adversarial tests/test_attn tests/test_attn_chunked tests/test_autograd_audit tests/test_autograd tests/test_batch tests/test_blockquant tests/test_determinism tests/test_device tests/test_e2e tests/test_edge tests/test_finance tests/test_finance_ops tests/test_fusion tests/test_gemm_audit tests/test_generate tests/test_generate_int8 tests/test_grad_determinism tests/test_io tests/test_kan tests/test_kvcache_int8 tests/test_large_model tests/test_layers tests/test_longctx tests/test_loss tests/test_matmul tests/test_memory tests/test_mmap_weights tests/test_mt_consistency tests/test_newops tests/test_nnquant tests/test_novel tests/test_optim tests/test_quant tests/test_reduce_grad tests/test_research tests/test_seq_trainer tests/test_sequential tests/test_tensor tests/test_version tests/focused/test_attn_dbg tests/focused/test_avg_dbg tests/focused/test_dnp_debug tests/focused/test_gn_debug tests/focused/test_in_dbg tests/focused/test_rank_dbg  build
+make[1]: Leaving directory '/workspace/quanta'
+make CFLAGS="-O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all" \
+        LDLIBS="-lm -fopenmp -fsanitize=undefined" tests
+make[1]: Entering directory '/workspace/quanta'
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_autograd.c -o src/q_autograd.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_blockquant.c -o src/q_blockquant.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_ckpt.c -o src/q_ckpt.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_cpuinfo.c -o src/q_cpuinfo.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_gemm.c -o src/q_gemm.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_generate.c -o src/q_generate.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_io.c -o src/q_io.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_layers.c -o src/q_layers.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_loss.c -o src/q_loss.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_memory.c -o src/q_memory.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_metrics.c -o src/q_metrics.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_nnquant.c -o src/q_nnquant.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_ops.c -o src/q_ops.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_optim.c -o src/q_optim.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_pyapi.c -o src/q_pyapi.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_quant.c -o src/q_quant.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_random.c -o src/q_random.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_research.c -o src/q_research.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_technical.c -o src/q_technical.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_tensor.c -o src/q_tensor.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_train.c -o src/q_train.o
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all -c src/q_version.c -o src/q_version.o
+cc -shared -o libquanta.so src/q_autograd.o src/q_blockquant.o src/q_ckpt.o src/q_cpuinfo.o src/q_gemm.o src/q_generate.o src/q_io.o src/q_layers.o src/q_loss.o src/q_memory.o src/q_metrics.o src/q_nnquant.o src/q_ops.o src/q_optim.o src/q_pyapi.o src/q_quant.o src/q_random.o src/q_research.o src/q_technical.o src/q_tensor.o src/q_train.o src/q_version.o -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/bench_fusion.c -o tests/bench_fusion -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_adversarial.c -o tests/test_adversarial -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_attn.c -o tests/test_attn -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_attn_chunked.c -o tests/test_attn_chunked -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_autograd_audit.c -o tests/test_autograd_audit -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_autograd.c -o tests/test_autograd -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_batch.c -o tests/test_batch -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_blockquant.c -o tests/test_blockquant -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_determinism.c -o tests/test_determinism -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_device.c -o tests/test_device -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_e2e.c -o tests/test_e2e -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_edge.c -o tests/test_edge -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_finance.c -o tests/test_finance -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_finance_ops.c -o tests/test_finance_ops -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_fusion.c -o tests/test_fusion -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_gemm_audit.c -o tests/test_gemm_audit -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_generate.c -o tests/test_generate -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_generate_int8.c -o tests/test_generate_int8 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_grad_determinism.c -o tests/test_grad_determinism -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_io.c -o tests/test_io -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_kan.c -o tests/test_kan -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_kvcache_int8.c -o tests/test_kvcache_int8 -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_large_model.c -o tests/test_large_model -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_layers.c -o tests/test_layers -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_longctx.c -o tests/test_longctx -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_loss.c -o tests/test_loss -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_matmul.c -o tests/test_matmul -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_memory.c -o tests/test_memory -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_mmap_weights.c -o tests/test_mmap_weights -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_mt_consistency.c -o tests/test_mt_consistency -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_newops.c -o tests/test_newops -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_nnquant.c -o tests/test_nnquant -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_novel.c -o tests/test_novel -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_optim.c -o tests/test_optim -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_quant.c -o tests/test_quant -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_reduce_grad.c -o tests/test_reduce_grad -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_research.c -o tests/test_research -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_seq_trainer.c -o tests/test_seq_trainer -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_sequential.c -o tests/test_sequential -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_tensor.c -o tests/test_tensor -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+cc -O1 -g -std=gnu11 -Wall -Wextra -Werror -Iinclude -fPIC -fopenmp -fsanitize=undefined -fno-sanitize-recover=all tests/test_version.c -o tests/test_version -L. -lquanta -Wl,-rpath,/workspace/quanta -lm -fopenmp -fsanitize=undefined
+make[1]: Leaving directory '/workspace/quanta'
+UBSAN: ALL TESTS CLEAN
+UBSAN_RC=0
+=== TSAN ===
+cc -shared -o build/tsan/libquanta.so build/tsan/*.o -lm -fopenmp -fsanitize=thread
+=== TSAN test_adversarial ===
+=== TSAN test_attn ===
+=== TSAN test_attn_chunked ===
+=== TSAN test_autograd ===
+=== TSAN test_autograd_audit ===
+=== TSAN test_batch ===
+=== TSAN test_blockquant ===
+=== TSAN test_determinism ===
+=== TSAN test_device ===
+=== TSAN test_e2e ===
+=== TSAN test_edge ===
+=== TSAN test_finance ===
+=== TSAN test_finance_ops ===
+=== TSAN test_fusion ===
+=== TSAN test_gemm_audit ===
+=== TSAN test_generate ===
+=== TSAN test_generate_int8 ===
+=== TSAN test_grad_determinism ===
+=== TSAN test_io ===
+=== TSAN test_kan ===
+=== TSAN test_kvcache_int8 ===
+=== TSAN test_large_model ===
+=== TSAN test_layers ===
+=== TSAN test_longctx ===
+=== TSAN test_loss ===
+=== TSAN test_matmul ===
+=== TSAN test_memory ===
+=== TSAN test_mmap_weights ===
+=== TSAN test_mt_consistency ===
+=== TSAN test_newops ===
+=== TSAN test_nnquant ===
+=== TSAN test_novel ===
+=== TSAN test_optim ===
+=== TSAN test_quant ===
+=== TSAN test_reduce_grad ===
+=== TSAN test_research ===
+=== TSAN test_seq_trainer ===
+=== TSAN test_sequential ===
+=== TSAN test_tensor ===
+=== TSAN test_version ===
+TSAN: races=0 timeouts_skipped=0
+TSAN_RC=0
+=== SWEEP ===
+######## OMP_NUM_THREADS=4 ########
+  threads=4: ALL PASS
+######## OMP_NUM_THREADS=8 ########
+  threads=8: ALL PASS
+THREAD SWEEP: ALL PASS
+SWEEP_RC=0
+=== PYCHECK ===
+  [PASS] 内存压力在 [0,1]
+  [PASS] 跟踪分配 >= 0
+  [PASS] fit_batch >= 1
+  内存: budget=8192.0MB avail=6498.3MB pressure=0.21 safe_batch=128
+SELFTEST ALL PASS
+PYCHECK_RC=0
+=== RESTORE ===
+VERSION: ALL PASS
+ALL TESTS PASSED
+RESTORE_RC=0

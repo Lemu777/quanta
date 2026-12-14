@@ -1,0 +1,686 @@
+round,kind,详情,异常数,判词,耗时
+R001,build,v7 基线解包+make lib 0 警告,0,KEEP,
+R002,baseline,v7 门禁五件套复跑确认起点,0,KEEP,
+R003,engine,发现引擎 v1 建成（P1-P9 探针床）,0,KEEP,
+R004,finding,P4 段错误→q_layernorm beta=NULL 解引用（F1）,1,HOLD->FIX,
+R005,finding,P14→tensor_create 负/零维静默放行（F10）,1,HOLD->FIX,
+R006,finding,"P6b→quant_features [T,A] vs [A,T] 口径冲突+通道覆盖（F2）",1,HOLD->FIX,
+R007,fix,F1 norm 族可选仿射（norm_const_like 进图）,0,KEEP,
+R008,fix,"F2 [T,A] 列抽取+截面均值聚合+契约注释",0,KEEP,
+R009,calib,F3 GEMM 容差推导校准（√k·ulp），3 种子复测,0,KEEP,
+R010,probe,P5 对齐 GGML test-quantize-fns（RMSE 界）,0,KEEP,
+R011,fix,F7 relu 吞 NaN→传播（<0?0:x 重写，正/零语义不变）,1,HOLD->FIX,
+R012,fix,F8 maximum/minimum NaN 传播（torch 语义）,1,HOLD->FIX,
+R013,fix,F10/F11 tensor_create 仅收 ndim0 标量+元素必正,1,HOLD->FIX,
+R014,fix,F9 max_pool NaN 传染 + F12 池化尺寸闸门,1,HOLD->FIX,
+R015,fix,F14 pool/tile 反向去 atomic：slab 并行+串形散播,1,HOLD->FIX,
+R016,probe,P16 引入池化 gradcheck（修复前实测 FAIL 留档）,1,HOLD->FIX,
+R017,selffix,工具误删 q_pow_scalar→函数清单 diff 自纠 + 流程加入 diff 纪律,1,HOLD->FIX,
+R018,fix,var_leaf NULL 张量拒绝建节点,1,HOLD->FIX,
+R019,fix,optim_create 参数契约 + step/zero NULL 安全,0,KEEP,
+R020,fix,slice/tile/gather/unsqueeze/squeeze/cumsum 统一形状门,1,HOLD->FIX,
+R021,engine,引擎 v2（P10 图模糊/P11 NaN/P12 视图/P13 int8/P14 退化形/P16 gradcheck）,0,KEEP,
+R022,gate,make -j1 lib 全绿：0 warning 0 error,0,KEEP,
+R023,regress,全量 make test（46+2 新二进制）ALL PASSED,0,KEEP,
+R024,adversarial,v7 对抗台 32 检查点在新库重跑全过,0,KEEP,
+R025,agent,q_research（purged-CV/DSR/PBO）交付评审 39/39,0,KEEP,
+R026,agent,q_blockquant（GGML 32 块量化）交付评审 16/16,0,KEEP,
+R027,doc,开源对标矩阵（含 4 条明确拒绝的借鉴及理由）,0,KEEP,
+028,autoseed-quick,ASAN+native seed=201 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.27s
+029,autoseed-quick,ASAN+native seed=208 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+030,autoseed-full,ASAN+native seed=215 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+031,autoseed-quick,ASAN+native seed=222 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+032,autoseed-quick,ASAN+native seed=229 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+033,autoseed-quick,ASAN+native seed=236 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+034,autoseed-quick,ASAN+native seed=243 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+035,autoseed-full,ASAN+native seed=250 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+036,autoseed-quick,ASAN+native seed=257 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+037,autoseed-quick,ASAN+native seed=264 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+038,autoseed-quick,ASAN+native seed=271 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+039,autoseed-quick,ASAN+native seed=278 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+040,autoseed-full,ASAN+native seed=285 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+041,autoseed-quick,ASAN+native seed=292 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+042,autoseed-quick,ASAN+native seed=299 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+043,autoseed-quick,ASAN+native seed=306 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+044,autoseed-quick,ASAN+native seed=313 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+045,autoseed-full,ASAN+native seed=320 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+046,autoseed-quick,ASAN+native seed=327 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+047,autoseed-quick,ASAN+native seed=334 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+048,autoseed-quick,ASAN+native seed=341 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+049,autoseed-quick,ASAN+native seed=348 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+050,autoseed-full,ASAN+native seed=355 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+051,autoseed-quick,ASAN+native seed=362 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+052,autoseed-quick,ASAN+native seed=369 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+053,autoseed-quick,ASAN+native seed=376 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+054,autoseed-quick,ASAN+native seed=383 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+055,autoseed-full,ASAN+native seed=390 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.28s
+056,autoseed-quick,ASAN+native seed=397 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+057,autoseed-quick,ASAN+native seed=404 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+058,autoseed-quick,ASAN+native seed=411 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+059,autoseed-quick,ASAN+native seed=418 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+060,autoseed-full,ASAN+native seed=425 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.28s
+061,autoseed-quick,ASAN+native seed=432 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+062,autoseed-quick,ASAN+native seed=439 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+063,autoseed-quick,ASAN+native seed=446 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+064,autoseed-quick,ASAN+native seed=453 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+065,autoseed-full,ASAN+native seed=460 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.35s
+066,autoseed-quick,ASAN+native seed=467 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.27s
+067,autoseed-quick,ASAN+native seed=474 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+068,autoseed-quick,ASAN+native seed=481 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+069,autoseed-quick,ASAN+native seed=488 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+070,autoseed-full,ASAN+native seed=495 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+071,autoseed-quick,ASAN+native seed=502 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+072,autoseed-quick,ASAN+native seed=509 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+073,autoseed-quick,ASAN+native seed=516 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+074,autoseed-quick,ASAN+native seed=523 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+075,autoseed-full,ASAN+native seed=530 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+076,autoseed-quick,ASAN+native seed=537 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+077,autoseed-quick,ASAN+native seed=544 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+078,autoseed-quick,ASAN+native seed=551 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+079,autoseed-quick,ASAN+native seed=558 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+080,autoseed-full,ASAN+native seed=565 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.28s
+081,autoseed-quick,ASAN+native seed=572 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+082,autoseed-quick,ASAN+native seed=579 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+083,autoseed-quick,ASAN+native seed=586 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+084,autoseed-quick,ASAN+native seed=593 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.33s
+085,autoseed-full,ASAN+native seed=600 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.31s
+086,autoseed-quick,ASAN+native seed=607 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+087,autoseed-quick,ASAN+native seed=614 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+088,autoseed-quick,ASAN+native seed=621 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+089,autoseed-quick,ASAN+native seed=628 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+090,autoseed-full,ASAN+native seed=635 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.28s
+091,autoseed-quick,ASAN+native seed=642 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+092,autoseed-quick,ASAN+native seed=649 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+093,autoseed-quick,ASAN+native seed=656 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+094,autoseed-quick,ASAN+native seed=663 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+095,autoseed-full,ASAN+native seed=670 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.28s
+096,autoseed-quick,ASAN+native seed=677 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+097,autoseed-quick,ASAN+native seed=684 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+098,autoseed-quick,ASAN+native seed=691 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+099,autoseed-quick,ASAN+native seed=698 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+100,autoseed-full,ASAN+native seed=705 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.28s
+101,autoseed-quick,ASAN+native seed=712 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+102,autoseed-quick,ASAN+native seed=719 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+103,autoseed-quick,ASAN+native seed=726 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.30s
+104,autoseed-quick,ASAN+native seed=733 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.27s
+105,autoseed-full,ASAN+native seed=740 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+106,autoseed-quick,ASAN+native seed=747 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+107,autoseed-quick,ASAN+native seed=754 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+108,autoseed-quick,ASAN+native seed=761 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+109,autoseed-quick,ASAN+native seed=768 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+110,autoseed-full,ASAN+native seed=775 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.28s
+111,autoseed-quick,ASAN+native seed=782 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.27s
+112,autoseed-quick,ASAN+native seed=789 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+113,autoseed-quick,ASAN+native seed=796 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+114,autoseed-quick,ASAN+native seed=803 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+115,autoseed-full,ASAN+native seed=810 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+116,autoseed-quick,ASAN+native seed=817 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+117,autoseed-quick,ASAN+native seed=824 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+118,autoseed-quick,ASAN+native seed=831 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+119,autoseed-quick,ASAN+native seed=838 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+120,autoseed-full,ASAN+native seed=845 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.29s
+121,autoseed-quick,ASAN+native seed=852 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+122,autoseed-quick,ASAN+native seed=859 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.32s
+123,autoseed-quick,ASAN+native seed=866 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.27s
+124,autoseed-quick,ASAN+native seed=873 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+125,autoseed-full,ASAN+native seed=880 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.28s
+126,autoseed-quick,ASAN+native seed=887 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.25s
+127,autoseed-quick,ASAN+native seed=894 18 probesprobes asan=0 native=0 一致=True,0,KEEP,0.26s
+R128,finding,"自动双跑抓到""陈旧原生二进制""漂移（ASAN 版含新 case-12 加固，native 未重建仍崩）——把「构建产物新鲜度」加入每轮断言",1,HOLD->FIX,
+R129,fix,重建 qselfcheck native 目标；100 轮全绿（KEEP），双跑一致,1,KEEP,
+R130,gate,终验 full 档 ASAN+native 双跑一致=True,0,KEEP,
+R131,dualbed-seed,bed1+bed2 seed=5023 ok,0,KEEP,0.20s
+R132,dualbed-seed,bed1+bed2 seed=5045 ok,0,KEEP,0.18s
+R133,dualbed-seed,bed1+bed2 seed=5067 ok,0,KEEP,0.15s
+R134,dualbed-seed,bed1+bed2 seed=5089 ok,0,KEEP,0.20s
+R135,dualbed-seed,bed1+bed2 seed=5111 ok,0,KEEP,0.09s
+R136,dualbed-seed,bed1+bed2 seed=5133 ok,0,KEEP,0.25s
+R137,dualbed-seed,bed1+bed2 seed=5155 ok,0,KEEP,0.48s
+R138,dualbed-seed,bed1+bed2 seed=5177 ok,0,KEEP,0.18s
+R139,dualbed-seed,bed1+bed2 seed=5199 ok,0,KEEP,0.08s
+R140,dualbed-seed,bed1+bed2 seed=5221 ok,0,KEEP,0.86s
+R141,dualbed-seed,bed1+bed2 seed=5243 ok,0,KEEP,0.17s
+R142,dualbed-seed,bed1+bed2 seed=5265 ok,0,KEEP,0.09s
+R143,dualbed-seed,bed1+bed2 seed=5287 ok,0,KEEP,0.16s
+R144,dualbed-seed,bed1+bed2 seed=5309 ok,0,KEEP,0.07s
+R145,dualbed-seed,bed1+bed2 seed=5331 ok,0,KEEP,0.24s
+R146,dualbed-seed,bed1+bed2 seed=5353 ok,0,KEEP,0.41s
+R147,dualbed-seed,bed1+bed2 seed=5375 ok,0,KEEP,0.10s
+R148,dualbed-seed,bed1+bed2 seed=5397 ok,0,KEEP,0.09s
+R149,dualbed-seed,bed1+bed2 seed=5419 ok,0,KEEP,0.18s
+R150,dualbed-seed,bed1+bed2 seed=5441 ok,0,KEEP,0.08s
+R151,dualbed-seed,bed1+bed2 seed=5463 ok,0,KEEP,0.28s
+R152,dualbed-seed,bed1+bed2 seed=5485 ok,0,KEEP,0.20s
+R153,dualbed-seed,bed1+bed2 seed=5507 ok,0,KEEP,0.08s
+R154,dualbed-seed,bed1+bed2 seed=5529 ok,0,KEEP,0.24s
+R155,dualbed-seed,bed1+bed2 seed=5551 ok,0,KEEP,0.15s
+R156,dualbed-seed,bed1+bed2 seed=5573 ok,0,KEEP,0.25s
+R157,dualbed-seed,bed1+bed2 seed=5595 ok,0,KEEP,0.33s
+R158,dualbed-seed,bed1+bed2 seed=5617 ok,0,KEEP,0.41s
+R159,dualbed-seed,bed1+bed2 seed=5639 ok,0,KEEP,0.28s
+R160,dualbed-seed,bed1+bed2 seed=5661 ok,0,KEEP,0.26s
+R161,dualbed-seed,bed1+bed2 seed=5683 ok,0,KEEP,0.66s
+R162,dualbed-seed,bed1+bed2 seed=5705 ok,0,KEEP,0.53s
+R163,dualbed-seed,bed1+bed2 seed=5727 ok,0,KEEP,0.34s
+R164,dualbed-seed,bed1+bed2 seed=5749 ok,0,KEEP,0.42s
+R165,dualbed-seed,bed1+bed2 seed=5771 ok,0,KEEP,0.26s
+R166,dualbed-seed,bed1+bed2 seed=5793 ok,0,KEEP,0.62s
+R167,dualbed-seed,bed1+bed2 seed=5815 ok,0,KEEP,0.40s
+R168,dualbed-seed,bed1+bed2 seed=5837 ok,0,KEEP,0.07s
+R169,dualbed-seed,bed1+bed2 seed=5859 ok,0,KEEP,0.07s
+R170,dualbed-seed,bed1+bed2 seed=5881 ok,0,KEEP,0.19s
+R171,dualbed-seed,bed1+bed2 seed=5903 ok,0,KEEP,0.20s
+R172,dualbed-seed,bed1+bed2 seed=5925 ok,0,KEEP,0.07s
+R173,dualbed-seed,bed1+bed2 seed=5947 ok,0,KEEP,0.07s
+R174,dualbed-seed,bed1+bed2 seed=5969 ok,0,KEEP,0.22s
+R175,dualbed-seed,bed1+bed2 seed=5991 ok,0,KEEP,0.08s
+R176,dualbed-seed,bed1+bed2 seed=6013 ok,0,KEEP,0.32s
+R177,dualbed-seed,bed1+bed2 seed=6035 ok,0,KEEP,0.17s
+R178,dualbed-seed,bed1+bed2 seed=6057 ok,0,KEEP,0.23s
+R179,dualbed-seed,bed1+bed2 seed=6079 ok,0,KEEP,0.08s
+R180,dualbed-seed,bed1+bed2 seed=6101 ok,0,KEEP,0.40s
+R181,dualbed-seed,bed1+bed2 seed=6123 ok,0,KEEP,0.09s
+R182,dualbed-seed,bed1+bed2 seed=6145 ok,0,KEEP,0.30s
+R183,dualbed-seed,bed1+bed2 seed=6167 ok,0,KEEP,0.16s
+R184,dualbed-seed,bed1+bed2 seed=6189 ok,0,KEEP,0.35s
+R185,dualbed-seed,bed1+bed2 seed=6211 ok,0,KEEP,0.08s
+R186,dualbed-seed,bed1+bed2 seed=6233 ok,0,KEEP,0.07s
+R187,dualbed-seed,bed1+bed2 seed=6255 ok,0,KEEP,0.07s
+R188,dualbed-seed,bed1+bed2 seed=6277 ok,0,KEEP,0.06s
+R189,dualbed-seed,bed1+bed2 seed=6299 ok,0,KEEP,0.07s
+R190,dualbed-seed,bed1+bed2 seed=6321 ok,0,KEEP,0.06s
+R191,dualbed-seed,bed1+bed2 seed=6343 ok,0,KEEP,0.07s
+R192,dualbed-seed,bed1+bed2 seed=6365 ok,0,KEEP,0.06s
+R193,dualbed-seed,bed1+bed2 seed=6387 ok,0,KEEP,0.06s
+R194,dualbed-seed,bed1+bed2 seed=6409 ok,0,KEEP,0.06s
+R195,dualbed-seed,bed1+bed2 seed=6431 ok,0,KEEP,0.07s
+R196,dualbed-seed,bed1+bed2 seed=6453 ok,0,KEEP,0.07s
+R197,dualbed-seed,bed1+bed2 seed=6475 ok,0,KEEP,0.07s
+R198,dualbed-seed,bed1+bed2 seed=6497 ok,0,KEEP,0.07s
+R199,dualbed-seed,bed1+bed2 seed=6519 ok,0,KEEP,0.07s
+R200,dualbed-seed,bed1+bed2 seed=6541 ok,0,KEEP,0.07s
+R201,dualbed-seed,bed1+bed2 seed=6563 ok,0,KEEP,0.07s
+R202,dualbed-seed,bed1+bed2 seed=6585 ok,0,KEEP,0.08s
+R203,dualbed-seed,bed1+bed2 seed=6607 ok,0,KEEP,0.09s
+R204,dualbed-seed,bed1+bed2 seed=6629 ok,0,KEEP,0.06s
+R205,dualbed-seed,bed1+bed2 seed=6651 ok,0,KEEP,0.06s
+R206,dualbed-seed,bed1+bed2 seed=6673 ok,0,KEEP,0.33s
+R207,dualbed-seed,bed1+bed2 seed=6695 ok,0,KEEP,0.41s
+R208,dualbed-seed,bed1+bed2 seed=6717 ok,0,KEEP,0.07s
+R209,dualbed-seed,bed1+bed2 seed=6739 ok,0,KEEP,0.09s
+R210,dualbed-seed,bed1+bed2 seed=6761 ok,0,KEEP,0.08s
+R211,dualbed-seed,bed1+bed2 seed=6783 ok,0,KEEP,0.07s
+R212,dualbed-seed,bed1+bed2 seed=6805 ok,0,KEEP,0.48s
+R213,dualbed-seed,bed1+bed2 seed=6827 ok,0,KEEP,0.08s
+R214,dualbed-seed,bed1+bed2 seed=6849 ok,0,KEEP,0.07s
+R215,dualbed-seed,bed1+bed2 seed=6871 ok,0,KEEP,0.25s
+R216,dualbed-seed,bed1+bed2 seed=6893 ok,0,KEEP,0.14s
+R217,dualbed-seed,bed1+bed2 seed=6915 ok,0,KEEP,0.10s
+R218,dualbed-seed,bed1+bed2 seed=6937 ok,0,KEEP,0.06s
+R219,dualbed-seed,bed1+bed2 seed=6959 ok,0,KEEP,0.07s
+R220,dualbed-seed,bed1+bed2 seed=6981 ok,0,KEEP,0.06s
+R221,dualbed-seed,bed1+bed2 seed=7003 ok,0,KEEP,0.06s
+R222,dualbed-seed,bed1+bed2 seed=7025 ok,0,KEEP,0.07s
+R223,dualbed-seed,bed1+bed2 seed=7047 ok,0,KEEP,0.07s
+R224,dualbed-seed,bed1+bed2 seed=7069 ok,0,KEEP,0.10s
+R225,dualbed-seed,bed1+bed2 seed=7091 ok,0,KEEP,0.06s
+R226,dualbed-seed,bed1+bed2 seed=7113 ok,0,KEEP,0.07s
+R227,dualbed-seed,bed1+bed2 seed=7135 ok,0,KEEP,0.18s
+R228,dualbed-seed,bed1+bed2 seed=7157 ok,0,KEEP,0.08s
+R229,dualbed-seed,bed1+bed2 seed=7179 ok,0,KEEP,0.10s
+R230,dualbed-seed,bed1+bed2 seed=7201 ok,0,KEEP,0.12s
+R231,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R232,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R233,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R234,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R235,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R236,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R237,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R238,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R239,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R240,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R241,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R242,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R243,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R244,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R245,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R246,nightbatch,dualbed seed-stream ok,0,KEEP,0.08s
+R247,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R248,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R249,nightbatch,dualbed seed-stream ok,0,KEEP,0.08s
+R250,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R251,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R252,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R253,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R254,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R255,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R256,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R257,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R258,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R259,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R260,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R261,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R262,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R263,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R264,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R265,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R266,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R267,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R268,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R269,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R270,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R271,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R272,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R273,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R274,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R275,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R276,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R277,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R278,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R279,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R280,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R281,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R282,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R283,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R284,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R285,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R286,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R287,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R288,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R289,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R290,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R291,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R292,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R293,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R294,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R295,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R296,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R297,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R298,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R299,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R300,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R301,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R302,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R303,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R304,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R305,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R306,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R307,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R308,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R309,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R310,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R311,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R312,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R313,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R314,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R315,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R316,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R317,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R318,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R319,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R320,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R321,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R322,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R323,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R324,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R325,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R326,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R327,nightbatch,dualbed seed-stream ok,0,KEEP,0.08s
+R328,nightbatch,dualbed seed-stream ok,0,KEEP,0.07s
+R329,nightbatch,dualbed seed-stream ok,0,KEEP,0.06s
+R330,nightbatch,dualbed seed-stream ok,0,KEEP,0.08s
+R331,perf-batch,dualbed seed-range 30001..30014,1,HOLD,0.08s
+R332,perf-batch,dualbed seed-range 30027..30040,1,HOLD,0.05s
+R333,perf-batch,dualbed seed-range 30053..30066,1,HOLD,0.07s
+R334,perf-batch,dualbed seed-range 30079..30092,1,HOLD,0.05s
+R335,perf-batch,dualbed seed-range 30105..30118,1,HOLD,0.05s
+R336,perf-batch,dualbed seed-range 30131..30144,1,HOLD,0.05s
+R337,perf-batch,dualbed seed-range 30157..30170,1,HOLD,0.05s
+R338,perf-batch,dualbed seed-range 30183..30196,1,HOLD,0.06s
+R339,perf-batch,dualbed seed-range 30209..30222,1,HOLD,0.05s
+R340,perf-batch,dualbed seed-range 30235..30248,1,HOLD,0.06s
+R341,perf-batch,dualbed seed-range 30261..30274,1,HOLD,0.06s
+R342,perf-batch,dualbed seed-range 30287..30300,1,HOLD,0.05s
+R343,perf-batch,dualbed seed-range 30313..30326,1,HOLD,0.05s
+R344,perf-batch,dualbed seed-range 30339..30352,1,HOLD,0.05s
+R345,perf-batch,dualbed seed-range 30365..30378,1,HOLD,0.05s
+R346,perf-batch,dualbed seed-range 30391..30404,1,HOLD,0.05s
+R347,perf-batch,dualbed seed-range 30417..30430,1,HOLD,0.05s
+R348,perf-batch,dualbed seed-range 30443..30456,1,HOLD,0.05s
+R349,perf-batch,dualbed seed-range 30469..30482,1,HOLD,0.05s
+R350,perf-batch,dualbed seed-range 30495..30508,1,HOLD,0.05s
+R351,perf-batch,dualbed seed-range 30521..30534,1,HOLD,0.06s
+R352,perf-batch,dualbed seed-range 30547..30560,1,HOLD,0.05s
+R353,perf-batch,dualbed seed-range 30573..30586,1,HOLD,0.05s
+R354,perf-batch,dualbed seed-range 30599..30612,1,HOLD,0.06s
+R355,perf-batch,dualbed seed-range 30625..30638,1,HOLD,0.05s
+R356,perf-batch,dualbed seed-range 30651..30664,1,HOLD,0.05s
+R357,perf-batch,dualbed seed-range 30677..30690,1,HOLD,0.05s
+R358,perf-batch,dualbed seed-range 30703..30716,1,HOLD,0.06s
+R359,perf-batch,dualbed seed-range 30729..30742,1,HOLD,0.05s
+R360,perf-batch,dualbed seed-range 30755..30768,1,HOLD,0.05s
+R361,perf-batch,dualbed seed-range 30781..30794,1,HOLD,0.05s
+R362,perf-batch,dualbed seed-range 30807..30820,1,HOLD,0.05s
+R363,perf-batch,dualbed seed-range 30833..30846,1,HOLD,0.06s
+R364,perf-batch,dualbed seed-range 30859..30872,1,HOLD,0.06s
+R365,perf-batch,dualbed seed-range 30885..30898,1,HOLD,0.05s
+R366,perf-batch,dualbed seed-range 30911..30924,1,HOLD,0.05s
+R367,perf-batch,dualbed seed-range 30937..30950,1,HOLD,0.06s
+R368,perf-batch,dualbed seed-range 30963..30976,1,HOLD,0.05s
+R369,perf-batch,dualbed seed-range 30989..31002,1,HOLD,0.05s
+R370,perf-batch,dualbed seed-range 31015..31028,1,HOLD,0.06s
+R371,perf-batch,dualbed seed-range 31041..31054,1,HOLD,0.06s
+R372,perf-batch,dualbed seed-range 31067..31080,1,HOLD,0.06s
+R373,perf-batch,dualbed seed-range 31093..31106,1,HOLD,0.05s
+R374,perf-batch,dualbed seed-range 31119..31132,1,HOLD,0.05s
+R375,perf-batch,dualbed seed-range 31145..31158,1,HOLD,0.06s
+R376,perf-batch,dualbed seed-range 31171..31184,1,HOLD,0.05s
+R377,perf-batch,dualbed seed-range 31197..31210,1,HOLD,0.05s
+R378,perf-batch,dualbed seed-range 31223..31236,1,HOLD,0.05s
+R379,perf-batch,dualbed seed-range 31249..31262,1,HOLD,0.05s
+R380,perf-batch,dualbed seed-range 31275..31288,1,HOLD,0.05s
+R381,perf-batch,dualbed seed-range 31301..31314,1,HOLD,0.05s
+R382,perf-batch,dualbed seed-range 31327..31340,1,HOLD,0.05s
+R383,perf-batch,dualbed seed-range 31353..31366,1,HOLD,0.06s
+R384,perf-batch,dualbed seed-range 31379..31392,1,HOLD,0.06s
+R385,perf-batch,dualbed seed-range 31405..31418,1,HOLD,0.06s
+R386,perf-batch,dualbed seed-range 31431..31444,1,HOLD,0.07s
+R387,perf-batch,dualbed seed-range 31457..31470,1,HOLD,0.06s
+R388,perf-batch,dualbed seed-range 31483..31496,1,HOLD,0.05s
+R389,perf-batch,dualbed seed-range 31509..31522,1,HOLD,0.05s
+R390,perf-batch,dualbed seed-range 31535..31548,1,HOLD,0.05s
+R391,perf-batch,dualbed seed-range 31561..31574,1,HOLD,0.05s
+R392,perf-batch,dualbed seed-range 31587..31600,1,HOLD,0.06s
+R393,perf-batch,dualbed seed-range 31613..31626,1,HOLD,0.05s
+R394,perf-batch,dualbed seed-range 31639..31652,1,HOLD,0.05s
+R395,perf-batch,dualbed seed-range 31665..31678,1,HOLD,0.06s
+R396,perf-batch,dualbed seed-range 31691..31704,1,HOLD,0.05s
+R397,perf-batch,dualbed seed-range 31717..31730,1,HOLD,0.05s
+R398,perf-batch,dualbed seed-range 31743..31756,1,HOLD,0.05s
+R399,perf-batch,dualbed seed-range 31769..31782,1,HOLD,0.06s
+R400,perf-batch,dualbed seed-range 31795..31808,1,HOLD,0.05s
+R401,perf-batch,dualbed seed-range 31821..31834,1,HOLD,0.05s
+R402,perf-batch,dualbed seed-range 31847..31860,1,HOLD,0.11s
+R403,perf-batch,dualbed seed-range 31873..31886,1,HOLD,0.12s
+R404,perf-batch,dualbed seed-range 31899..31912,1,HOLD,0.21s
+R405,perf-batch,dualbed seed-range 31925..31938,1,HOLD,0.09s
+R406,perf-batch,dualbed seed-range 31951..31964,1,HOLD,0.05s
+R407,perf-batch,dualbed seed-range 31977..31990,1,HOLD,0.05s
+R408,perf-batch,dualbed seed-range 32003..32016,1,HOLD,0.05s
+R409,perf-batch,dualbed seed-range 32029..32042,1,HOLD,0.05s
+R410,perf-batch,dualbed seed-range 32055..32068,1,HOLD,0.05s
+R411,perf-batch,dualbed seed-range 32081..32094,1,HOLD,0.05s
+R412,perf-batch,dualbed seed-range 32107..32120,1,HOLD,0.05s
+R413,perf-batch,dualbed seed-range 32133..32146,1,HOLD,0.20s
+R414,perf-batch,dualbed seed-range 32159..32172,1,HOLD,0.05s
+R415,perf-batch,dualbed seed-range 32185..32198,1,HOLD,0.07s
+R416,perf-batch,dualbed seed-range 32211..32224,1,HOLD,0.05s
+R417,perf-batch,dualbed seed-range 32237..32250,1,HOLD,0.07s
+R418,perf-batch,dualbed seed-range 32263..32276,1,HOLD,0.05s
+R419,perf-batch,dualbed seed-range 32289..32302,1,HOLD,0.06s
+R420,perf-batch,dualbed seed-range 32315..32328,1,HOLD,0.05s
+R421,perf-batch,dualbed seed-range 32341..32354,1,HOLD,0.05s
+R422,perf-batch,dualbed seed-range 32367..32380,1,HOLD,0.05s
+R423,perf-batch,dualbed seed-range 32393..32406,1,HOLD,0.06s
+R424,perf-batch,dualbed seed-range 32419..32432,1,HOLD,0.05s
+R425,perf-batch,dualbed seed-range 32445..32458,1,HOLD,0.06s
+R426,perf-batch,dualbed seed-range 32471..32484,1,HOLD,0.06s
+R427,perf-batch,dualbed seed-range 32497..32510,1,HOLD,0.05s
+R428,perf-batch,dualbed seed-range 32523..32536,1,HOLD,0.05s
+R429,perf-batch,dualbed seed-range 32549..32562,1,HOLD,0.05s
+R430,perf-batch,dualbed seed-range 32575..32588,1,HOLD,0.05s
+R431,perf-batch,dualbed seed 40001..40018,0,KEEP,0.08s
+R432,perf-batch,dualbed seed 40035..40052,0,KEEP,0.06s
+R433,perf-batch,dualbed seed 40069..40086,0,KEEP,0.05s
+R434,perf-batch,dualbed seed 40103..40120,0,KEEP,0.05s
+R435,perf-batch,dualbed seed 40137..40154,0,KEEP,0.06s
+R436,perf-batch,dualbed seed 40171..40188,0,KEEP,0.05s
+R437,perf-batch,dualbed seed 40205..40222,0,KEEP,0.07s
+R438,perf-batch,dualbed seed 40239..40256,0,KEEP,0.06s
+R439,perf-batch,dualbed seed 40273..40290,0,KEEP,0.05s
+R440,perf-batch,dualbed seed 40307..40324,0,KEEP,0.05s
+R441,perf-batch,dualbed seed 40341..40358,0,KEEP,0.06s
+R442,perf-batch,dualbed seed 40375..40392,0,KEEP,0.05s
+R443,perf-batch,dualbed seed 40409..40426,0,KEEP,0.05s
+R444,perf-batch,dualbed seed 40443..40460,0,KEEP,0.06s
+R445,perf-batch,dualbed seed 40477..40494,0,KEEP,0.05s
+R446,perf-batch,dualbed seed 40511..40528,0,KEEP,0.06s
+R447,perf-batch,dualbed seed 40545..40562,0,KEEP,0.06s
+R448,perf-batch,dualbed seed 40579..40596,0,KEEP,0.05s
+R449,perf-batch,dualbed seed 40613..40630,0,KEEP,0.05s
+R450,perf-batch,dualbed seed 40647..40664,0,KEEP,0.06s
+R451,perf-batch,dualbed seed 40681..40698,0,KEEP,0.05s
+R452,perf-batch,dualbed seed 40715..40732,0,KEEP,0.05s
+R453,perf-batch,dualbed seed 40749..40766,0,KEEP,0.06s
+R454,perf-batch,dualbed seed 40783..40800,0,KEEP,0.05s
+R455,perf-batch,dualbed seed 40817..40834,0,KEEP,0.05s
+R456,perf-batch,dualbed seed 40851..40868,0,KEEP,0.06s
+R457,perf-batch,dualbed seed 40885..40902,0,KEEP,0.05s
+R458,perf-batch,dualbed seed 40919..40936,0,KEEP,0.05s
+R459,perf-batch,dualbed seed 40953..40970,0,KEEP,0.06s
+R460,perf-batch,dualbed seed 40987..41004,0,KEEP,0.05s
+R461,perf-batch,dualbed seed 41021..41038,0,KEEP,0.07s
+R462,perf-batch,dualbed seed 41055..41072,0,KEEP,0.06s
+R463,perf-batch,dualbed seed 41089..41106,0,KEEP,0.05s
+R464,perf-batch,dualbed seed 41123..41140,0,KEEP,0.05s
+R465,perf-batch,dualbed seed 41157..41174,0,KEEP,0.06s
+R466,perf-batch,dualbed seed 41191..41208,0,KEEP,0.05s
+R467,perf-batch,dualbed seed 41225..41242,0,KEEP,0.05s
+R468,perf-batch,dualbed seed 41259..41276,0,KEEP,0.06s
+R469,perf-batch,dualbed seed 41293..41310,0,KEEP,0.06s
+R470,perf-batch,dualbed seed 41327..41344,0,KEEP,0.05s
+R471,perf-batch,dualbed seed 41361..41378,0,KEEP,0.06s
+R472,perf-batch,dualbed seed 41395..41412,0,KEEP,0.05s
+R473,perf-batch,dualbed seed 41429..41446,0,KEEP,0.06s
+R474,perf-batch,dualbed seed 41463..41480,0,KEEP,0.06s
+R475,perf-batch,dualbed seed 41497..41514,0,KEEP,0.05s
+R476,perf-batch,dualbed seed 41531..41548,0,KEEP,0.05s
+R477,perf-batch,dualbed seed 41565..41582,0,KEEP,0.06s
+R478,perf-batch,dualbed seed 41599..41616,0,KEEP,0.05s
+R479,perf-batch,dualbed seed 41633..41650,0,KEEP,0.05s
+R480,perf-batch,dualbed seed 41667..41684,0,KEEP,0.06s
+R481,perf-batch,dualbed seed 41701..41718,0,KEEP,0.05s
+R482,perf-batch,dualbed seed 41735..41752,0,KEEP,0.05s
+R483,perf-batch,dualbed seed 41769..41786,0,KEEP,0.06s
+R484,perf-batch,dualbed seed 41803..41820,0,KEEP,0.05s
+R485,perf-batch,dualbed seed 41837..41854,0,KEEP,0.06s
+R486,perf-batch,dualbed seed 41871..41888,0,KEEP,0.06s
+R487,perf-batch,dualbed seed 41905..41922,0,KEEP,0.05s
+R488,perf-batch,dualbed seed 41939..41956,0,KEEP,0.05s
+R489,perf-batch,dualbed seed 41973..41990,0,KEEP,0.06s
+R490,perf-batch,dualbed seed 42007..42024,0,KEEP,0.05s
+R491,perf-batch,dualbed seed 42041..42058,0,KEEP,0.06s
+R492,perf-batch,dualbed seed 42075..42092,0,KEEP,0.06s
+R493,perf-batch,dualbed seed 42109..42126,0,KEEP,0.06s
+R494,perf-batch,dualbed seed 42143..42160,0,KEEP,0.05s
+R495,perf-batch,dualbed seed 42177..42194,0,KEEP,0.15s
+R496,perf-batch,dualbed seed 42211..42228,0,KEEP,0.11s
+R497,perf-batch,dualbed seed 42245..42262,0,KEEP,0.20s
+R498,perf-batch,dualbed seed 42279..42296,0,KEEP,0.06s
+R499,perf-batch,dualbed seed 42313..42330,0,KEEP,0.09s
+R500,perf-batch,dualbed seed 42347..42364,0,KEEP,0.05s
+R501,perf-batch,dualbed seed 42381..42398,0,KEEP,0.06s
+R502,perf-batch,dualbed seed 42415..42432,0,KEEP,0.05s
+R503,perf-batch,dualbed seed 42449..42466,0,KEEP,0.07s
+R504,perf-batch,dualbed seed 42483..42500,0,KEEP,0.06s
+R505,perf-batch,dualbed seed 42517..42534,0,KEEP,0.05s
+R506,perf-batch,dualbed seed 42551..42568,0,KEEP,0.06s
+R507,perf-batch,dualbed seed 42585..42602,0,KEEP,0.06s
+R508,perf-batch,dualbed seed 42619..42636,0,KEEP,0.05s
+R509,perf-batch,dualbed seed 42653..42670,0,KEEP,0.05s
+R510,perf-batch,dualbed seed 42687..42704,0,KEEP,0.06s
+R511,perf-batch,dualbed seed 42721..42738,0,KEEP,0.06s
+R512,perf-batch,dualbed seed 42755..42772,0,KEEP,0.05s
+R513,perf-batch,dualbed seed 42789..42806,0,KEEP,0.06s
+R514,perf-batch,dualbed seed 42823..42840,0,KEEP,0.05s
+R515,perf-batch,dualbed seed 42857..42874,0,KEEP,0.05s
+R516,perf-batch,dualbed seed 42891..42908,0,KEEP,0.06s
+R517,perf-batch,dualbed seed 42925..42942,0,KEEP,0.05s
+R518,perf-batch,dualbed seed 42959..42976,0,KEEP,0.05s
+R519,perf-batch,dualbed seed 42993..43010,0,KEEP,0.06s
+R520,perf-batch,dualbed seed 43027..43044,0,KEEP,0.06s
+R521,perf-batch,dualbed seed 43061..43078,0,KEEP,0.05s
+R522,perf-batch,dualbed seed 43095..43112,0,KEEP,0.06s
+R523,perf-batch,dualbed seed 43129..43146,0,KEEP,0.05s
+R524,perf-batch,dualbed seed 43163..43180,0,KEEP,0.05s
+R525,perf-batch,dualbed seed 43197..43214,0,KEEP,0.06s
+R526,perf-batch,dualbed seed 43231..43248,0,KEEP,0.05s
+R527,perf-batch,dualbed seed 43265..43282,0,KEEP,0.06s
+R528,perf-batch,dualbed seed 43299..43316,0,KEEP,0.06s
+R529,perf-batch,dualbed seed 43333..43350,0,KEEP,0.05s
+R530,perf-batch,dualbed seed 43367..43384,0,KEEP,0.05s
+R531,v8.1-night3bed,3-beds seed 80001..80034,0,KEEP,0.20s
+R532,v8.1-night3bed,3-beds seed 80034..80067,0,KEEP,0.17s
+R533,v8.1-night3bed,3-beds seed 80067..80100,0,KEEP,0.15s
+R534,v8.1-night3bed,3-beds seed 80100..80133,0,KEEP,0.10s
+R535,v8.1-night3bed,3-beds seed 80133..80166,0,KEEP,0.09s
+R536,v8.1-night3bed,3-beds seed 80166..80199,0,KEEP,0.09s
+R537,v8.1-night3bed,3-beds seed 80199..80232,0,KEEP,0.09s
+R538,v8.1-night3bed,3-beds seed 80232..80265,0,KEEP,0.09s
+R539,v8.1-night3bed,3-beds seed 80265..80298,0,KEEP,0.09s
+R540,v8.1-night3bed,3-beds seed 80298..80331,0,KEEP,0.09s
+R541,v8.1-night3bed,3-beds seed 80331..80364,0,KEEP,0.08s
+R542,v8.1-night3bed,3-beds seed 80364..80397,0,KEEP,0.09s
+R543,v8.1-night3bed,3-beds seed 80397..80430,0,KEEP,0.09s
+R544,v8.1-night3bed,3-beds seed 80430..80463,0,KEEP,0.09s
+R545,v8.1-night3bed,3-beds seed 80463..80496,0,KEEP,0.09s
+R546,v8.1-night3bed,3-beds seed 80496..80529,0,KEEP,0.09s
+R547,v8.1-night3bed,3-beds seed 80529..80562,0,KEEP,0.09s
+R548,v8.1-night3bed,3-beds seed 80562..80595,0,KEEP,0.09s
+R549,v8.1-night3bed,3-beds seed 80595..80628,0,KEEP,0.09s
+R550,v8.1-night3bed,3-beds seed 80628..80661,0,KEEP,0.09s
+R551,v8.1-night3bed,3-beds seed 80661..80694,0,KEEP,0.09s
+R552,v8.1-night3bed,3-beds seed 80694..80727,0,KEEP,0.10s
+R553,v8.1-night3bed,3-beds seed 80727..80760,0,KEEP,0.09s
+R554,v8.1-night3bed,3-beds seed 80760..80793,0,KEEP,0.09s
+R555,v8.1-night3bed,3-beds seed 80793..80826,0,KEEP,0.09s
+R556,v8.1-night3bed,3-beds seed 80826..80859,0,KEEP,0.09s
+R557,v8.1-night3bed,3-beds seed 80859..80892,0,KEEP,0.09s
+R558,v8.1-night3bed,3-beds seed 80892..80925,0,KEEP,0.08s
+R559,v8.1-night3bed,3-beds seed 80925..80958,0,KEEP,0.09s
+R560,v8.1-night3bed,3-beds seed 80958..80991,0,KEEP,0.09s
+R561,v8.1-night3bed,3-beds seed 80991..81024,0,KEEP,0.09s
+R562,v8.1-night3bed,3-beds seed 81024..81057,0,KEEP,0.09s
+R563,v8.1-night3bed,3-beds seed 81057..81090,0,KEEP,0.09s
+R564,v8.1-night3bed,3-beds seed 81090..81123,0,KEEP,0.09s
+R565,v8.1-night3bed,3-beds seed 81123..81156,0,KEEP,0.09s
+R566,v8.1-night3bed,3-beds seed 81156..81189,0,KEEP,0.09s
+R567,v8.1-night3bed,3-beds seed 81189..81222,0,KEEP,0.09s
+R568,v8.1-night3bed,3-beds seed 81222..81255,0,KEEP,0.09s
+R569,v8.1-night3bed,3-beds seed 81255..81288,0,KEEP,0.09s
+R570,v8.1-night3bed,3-beds seed 81288..81321,0,KEEP,0.09s
+R571,v8.1-night3bed,3-beds seed 81321..81354,0,KEEP,0.09s
+R572,v8.1-night3bed,3-beds seed 81354..81387,0,KEEP,0.09s
+R573,v8.1-night3bed,3-beds seed 81387..81420,0,KEEP,0.09s
+R574,v8.1-night3bed,3-beds seed 81420..81453,0,KEEP,0.09s
+R575,v8.1-night3bed,3-beds seed 81453..81486,0,KEEP,0.09s
+R576,v8.1-night3bed,3-beds seed 81486..81519,0,KEEP,0.09s
+R577,v8.1-night3bed,3-beds seed 81519..81552,0,KEEP,0.09s
+R578,v8.1-night3bed,3-beds seed 81552..81585,0,KEEP,0.09s
+R579,v8.1-night3bed,3-beds seed 81585..81618,0,KEEP,0.09s
+R580,v8.1-night3bed,3-beds seed 81618..81651,0,KEEP,0.09s
+R581,v8.1-night3bed,3-beds seed 81651..81684,0,KEEP,0.09s
+R582,v8.1-night3bed,3-beds seed 81684..81717,0,KEEP,0.09s
+R583,v8.1-night3bed,3-beds seed 81717..81750,0,KEEP,0.21s
+R584,v8.1-night3bed,3-beds seed 81750..81783,0,KEEP,0.14s
+R585,v8.1-night3bed,3-beds seed 81783..81816,0,KEEP,0.16s
+R586,v8.1-night3bed,3-beds seed 81816..81849,0,KEEP,0.15s
+R587,v8.1-night3bed,3-beds seed 81849..81882,0,KEEP,0.12s
+R588,v8.1-night3bed,3-beds seed 81882..81915,0,KEEP,0.09s
+R589,v8.1-night3bed,3-beds seed 81915..81948,0,KEEP,0.09s
+R590,v8.1-night3bed,3-beds seed 81948..81981,0,KEEP,0.09s
+R591,v8.1-night3bed,3-beds seed 81981..82014,0,KEEP,0.09s
+R592,v8.1-night3bed,3-beds seed 82014..82047,0,KEEP,0.09s
+R593,v8.1-night3bed,3-beds seed 82047..82080,0,KEEP,0.09s
+R594,v8.1-night3bed,3-beds seed 82080..82113,0,KEEP,0.09s
+R595,v8.1-night3bed,3-beds seed 82113..82146,0,KEEP,0.09s
+R596,v8.1-night3bed,3-beds seed 82146..82179,0,KEEP,0.09s
+R597,v8.1-night3bed,3-beds seed 82179..82212,0,KEEP,0.09s
+R598,v8.1-night3bed,3-beds seed 82212..82245,0,KEEP,0.09s
+R599,v8.1-night3bed,3-beds seed 82245..82278,0,KEEP,0.09s
+R600,v8.1-night3bed,3-beds seed 82278..82311,0,KEEP,0.09s
+R601,v8.1-night3bed,3-beds seed 82311..82344,0,KEEP,0.09s
+R602,v8.1-night3bed,3-beds seed 82344..82377,0,KEEP,0.09s
+R603,v8.1-night3bed,3-beds seed 82377..82410,0,KEEP,0.09s
+R604,v8.1-night3bed,3-beds seed 82410..82443,0,KEEP,0.09s
+R605,v8.1-night3bed,3-beds seed 82443..82476,0,KEEP,0.09s
+R606,v8.1-night3bed,3-beds seed 82476..82509,0,KEEP,0.09s
+R607,v8.1-night3bed,3-beds seed 82509..82542,0,KEEP,0.09s
+R608,v8.1-night3bed,3-beds seed 82542..82575,0,KEEP,0.09s
+R609,v8.1-night3bed,3-beds seed 82575..82608,0,KEEP,0.08s
+R610,v8.1-night3bed,3-beds seed 82608..82641,0,KEEP,0.09s
+R611,v8.1-night3bed,3-beds seed 82641..82674,0,KEEP,0.09s
+R612,v8.1-night3bed,3-beds seed 82674..82707,0,KEEP,0.09s
+R613,v8.1-night3bed,3-beds seed 82707..82740,0,KEEP,0.09s
+R614,v8.1-night3bed,3-beds seed 82740..82773,0,KEEP,0.09s
+R615,v8.1-night3bed,3-beds seed 82773..82806,0,KEEP,0.09s
+R616,v8.1-night3bed,3-beds seed 82806..82839,0,KEEP,0.09s
+R617,v8.1-night3bed,3-beds seed 82839..82872,0,KEEP,0.09s
+R618,v8.1-night3bed,3-beds seed 82872..82905,0,KEEP,0.09s
+R619,v8.1-night3bed,3-beds seed 82905..82938,0,KEEP,0.09s
+R620,v8.1-night3bed,3-beds seed 82938..82971,0,KEEP,0.09s
+R621,v8.1-night3bed,3-beds seed 82971..83004,0,KEEP,0.09s
+R622,v8.1-night3bed,3-beds seed 83004..83037,0,KEEP,0.08s
+R623,v8.1-night3bed,3-beds seed 83037..83070,0,KEEP,0.09s
+R624,v8.1-night3bed,3-beds seed 83070..83103,0,KEEP,0.09s
+R625,v8.1-night3bed,3-beds seed 83103..83136,0,KEEP,0.09s
+R626,v8.1-night3bed,3-beds seed 83136..83169,0,KEEP,0.09s
+R627,v8.1-night3bed,3-beds seed 83169..83202,0,KEEP,0.09s
+R628,v8.1-night3bed,3-beds seed 83202..83235,0,KEEP,0.09s
+R629,v8.1-night3bed,3-beds seed 83235..83268,0,KEEP,0.09s
+R630,v8.1-night3bed,3-beds seed 83268..83301,0,KEEP,0.09s
+R631,v8.2.1-handover,H20 conv2d(valid) bwd: pair->slot 撞槽并发+= 与求和顺序随线程数变 修=块私有槽+dA 独占直写,3,KEEP,T=1/2/4/8 哈希逐位一致+gc dA3.5e-4
+R632,v8.2.1-handover,H21 group_norm bwd 同款撞槽(gamma/beta ULP 随 T 变),1,KEEP,跨 T 哈希一致
+R633,v8.2.1-handover,H22 kan bwd 同款撞槽(wg 不含 n),1,KEEP,随 H21 一并改造
+R634,v8.2.1-handover,H23 group_norm dA 数学错:dvar/dmean 未按整组求和(27.6% 偏差) 两趟化,1,KEEP,gc dA 27.6%->6.4e-4
+R635,v8.2.1-handover,H18 回迁 optim_step 参数级并行(Muon scratch 互踩)→串行+元素级 simd,1,KEEP,Muon 24 次单一值
+R636,v8.2.1-handover,bed4/bed5 新床(conv/gn/kan + LN/RMS/BN/softmax/conv1d/flash-attn gradcheck),0,KEEP,五床 qrun 全绿
+R637,v8.2.1-handover,量具自纠:探针 gW[80] 越界+KAN grid 未按 [in,ng] 填充 造成 KAN 误报,0,KEEP,ASan 0 error;教训入清单
+R638,v8.2.1-handover,H24 DetAcc 槽数按硬件口径+num_threads 绑定⇒LN/RMS 反向跨线程逐位一致,1,KEEP,bed5 hash T=1/2/4/8 md5 相同;sweep/gates/test 全绿;ASan 0
+R639,v8.2.1-handover,bed5 扩 3 融合热路径 gradcheck + 第 3 次量具自纠(dim 语义/eps 台阶),0,KEEP,非退化 dim 下 fused/LN/RMS maxREL<=2.5e-3;新增 D6 记录
+R640,v8.2.2-audit,3审计代理并行扫描:声明34条(并发12/边界15/NaN7),0,KEEP,全部逐条实测,不采信任何一条
+R641,v8.2.2-audit,H99 GEMM split-K 按tid分片⇒THREAD_LIMIT下丢K段+读脏缓冲(错60倍),1,KEEP,双参考maxabs 60→4.9e-5;36格矩阵一致
+R642,v8.2.2-audit,K100 段数与核数解耦(Q_GEMM_DET_SEGS),1,KEEP,light-cores 维纳入矩阵
+R643,v8.2.2-audit,F98 tensor_copy 非连续分解错(物化地基层),1,KEEP,copy-view 3 stride 模式;顺带推翻审计对 tensor_copy 的清白结论
+R644,v8.2.2-audit,B60-B79/C82-C88 12 类 P0 守卫(溢出/越界/除零/长度契约/栈越界),12,KEEP,床6 模式化锁
+R645,v8.2.2-audit,B74/75 OP_WHERE/OP_SQUARE_DIFF 广播反向 scatter 竞争→独占填充+定序归约,2,KEEP,跨 T 与全矩阵逐位一致
+R646,v8.2.2-audit,E95/96/M101 视图静默错值 5 处(norm/dropout/flip),5,KEEP,view==物化 0 差异(GN/LN/dropout)
+R647,v8.2.2-audit,J96-J99/L101 TSan 噪声与反序列化边界,4,KEEP,分诊器 qtsan.sh;libgomp 无 __tsan 已记 D11
+R648,v8.2.2-audit,量具自纠第4~9次+锁有效性自证(md5 对比发现用了旧二进制),0,KEEP,虚假结论已否决重做
+R649,v8.2.2-audit,门禁工程化:asan 覆盖 beds/bed6;engine 走 CFLAGS;pycheck 单一真源,3,KEEP,make asan/ubsan/test/gates/sweep/repro 全绿
+R650,v8.2.2-audit,假声明否决 6 条(instance_norm 转发/io 已校验/broadcast 不可达/探针自身错等),0,KEEP,台账 §4 留档
+R651,v8.2.2-sem,N/S 批:除零转IEEE+log/sqrt反向同源+maxmin NaN 两侧归零+cumsum/cumprod 累加修正,6,KEEP,test_edge/P4/床6 按实测重写;普通域逐位不变
+R652,v8.2.2-sem,S115/S116 量化非有限标记与 int8 GEMM 溢出闸门,2,KEEP,半步上界锁(此前我写死 1e-3 是错的)
+R653,v8.2.2-sem,S118/S123 NaN 保险丝(拓扑扫尾)+S119 训练 NaN 即停,2,KEEP,nan-gate 重定向 stderr 实测告警真发出
+R654,v8.2.2-sem,S114 zscore two-pass 与反向同源,1,KEEP,|z|max=1.642 (大均值截面)
+R655,v8.2.2-sem,S124 撤销我对 quantile 的过度收紧(q=0.75 合法)+分位点排序,1,KEEP,bed2/P20 复绿;q0.6≡q0.4
+R656,v8.2.2-sem,门禁防漂移:bed6 modes 自报清单驱动 qrun 与 make asan,0,KEEP,发现 15 个锁从未被跑(显示24实为40)
+R657,v8.2.2-sem,第一程文档三处不实复盘(五床未真跑/文档先于验证/旧产物读数),0,KEEP,已以重跑输出为准
+R658,v8.2.2-sem,S125 注意力全 mask 行由零向量改显式 NaN(flash+gen×2 统一)+lse 前后向同源,2,KEEP,实测 32/32 非有限;正常 causal 行仍全有限(锁 attn-degen)
+R659,v8.2.2-sem,S126 gen 掩码哨兵 -1e30f→-INFINITY(否则 gen 得权重1 与 flash 的 NaN 两套语义),2,KEEP,test_attn/test_attn_chunked 全过
+R660,v8.2.2-sem,B19 由「未实测」升为「实测复现+已修」;推翻我一次错误构造(单 key 退化≠全行退化),1,KEEP,审计的 1e30 放大机制经 lse 同源后消失
+R661,v8.2.2-tech,T37 指标族 NaN 政策统一(22 处;修前非有限元素数全为 0),16,KEEP,实测注入 NaN 后 RSI/CCI/ADX/ZSC/CORR/BETA 全传播
+R662,v8.2.2-tech,T38 RSI 真值错:单调上涨 99.0099→100、无波动 →50(两情形被同一分支合并),2,KEEP,锁 tech-policy
+R663,v8.2.2-tech,T39 ADX 越出定义域(停牌→拉升 104.277):滚动和减了 ADX 而非 DX → 改 Wilder 平滑+夹紧,1,KEEP,末值 95.4108 且全程 ∈[0,100]
+R664,v8.2.2-tech,T41 二次同类:`hh>ll` 区间判断在 NaN 下也走约定值(我第一次只改归约漏了分支),2,KEEP,STOCH 非有限从 1 → 29/35
+R665,v8.2.2-tech,锁非空转校验:故意退回 tdiv_ 旧政策 → tech-policy rc=1;修回 rc=0,0,KEEP,前两次被『绿色但没测』骗过后的固定动作
+R666,v8.3.0,U42 q_l2_normalize 反向丢非对角项(与 torch 公式偏差 0.994→1.34e-07),1,KEEP,u-policies 锁含与 torch 闭式解逐元素比对
+R667,v8.3.0,U43 huber 反向把 NaN 吸收成 -delta 有限梯度 → 传播,1,KEEP,顺带真实触发 NaN 保险丝
+R668,v8.3.0,U44 dropout 族 p 定义域 [0,1)(p=1 ⇒ 反向 0*inf=NaN 16/16；p=1.5/负值未拒),3,KEEP,锁含 7 用例含正向不误拒
+R669,v8.3.0,审计 B17 建议『统一激活族 NaN 政策』判为不采纳(与 torch parity 冲突),0,KEEP,改对成错的风险，实测四族行为
+R670,v8.3.0,版本 8.2.2→8.3.0 + 契约变更总表(8 条),0,KEEP,RELEASE 文档含升级必读
+R671,v9.1.0-handover,v9 交接体检:血缘(我 8 处标记全存活)+包名/头文件版本不一致(9.0 vs 8.3.0)+其日志在我的 2 核机全部复现,KEEP
+R672,v9.1.0-handover,性能独立验证:11 形态 ×6 轮取中位数,min+1.4% 中位+8.8%,0形态回退(推翻我先前 best-of 得出的假回退),KEEP
+R673,v9.1.0-handover,床7 建立(qgate7 四模式:转置968组/GEMM270组/4骨架NaN/块号化边角),已入 qrun 与 make asan,KEEP
+R674,v9.1.0,Y1 一元族视图收口:20 算子非连续输入由静默错值改为明确拒绝(q_reject_strided 单一定义点),1,KEEP,新常驻测试 test_views_semantics(40 比对/80 按设计拒绝),KEEP
+R675,v9.1.0,版本 9.0.0→9.1.0(行为收紧型契约变更)+D12/D17 记账+清单/MANIFEST/复核报告齐,KEEP
+R676,v9.1.0,流程自纠 6 条(best-of 误判/手填畸形 Tensor/API 凭记忆/未区分拒绝与算错/机械插入越界/tmp 不持久),0,KEEP,全部原样写入复核报告 §4,KEEP
+R677,v9.2.0,D12 完整收口：新增 OP_CONTIG（前向 stride 感知物化、反向逻辑下标恒等），一元族 21 个算子支持视图而非拒绝,1,KEEP,160 组值+梯度全对；矩阵哈希不变 b1ef55d13f8b
+R678,v9.2.0,Y1 的 q_reject_strided 调用点全部转为物化，helper 因无调用者被 -Werror 逼退删除（不留死代码）,0,KEEP,ASan/UBSan/TSan 全净；泄漏门禁 q_memory ALL PASS
+R679,v9.2.0,性能对照（同机 v8.3.0 基线 vs 9.2.0）：q_tanh 4M 元素 18.73→18.91ms（+1%，噪声内），结果值逐位相同,0,KEEP,连续路径零开销承诺被量过
+R680,v9.2.0,test_views_semantics 纳入 GATES 快路径；判据从「要求拒绝」升级为「值+梯度穿越视图均正确」,1,KEEP,交付件洁净房自证
+R681,v9.3.0,Z101 tensor_decomp 用 stride 反解下标 ⇒ 广播视图整数除零(SIGFPE,ASan 实证)+轴置换视图静默错解;改为按 shape 混合基数分解(少一次除法),1,KEEP,concat 用例 rc 136→0
+R682,v9.3.0,D13 收口:27 个算子接 OP_CONTIG(形状/池化/归约/横截面/滚动/注意/batchnorm)+concat 前向 stride 感知(反向本已正确),28,KEEP,test_views_ops 26 用例 98 比对全过
+R683,v9.3.0,batchnorm1d 由「拒绝非连续」降格为支持(撤销 E 轮闸门),1,KEEP,视图能力扩大而非收紧
+R684,v9.3.0,零数值漂移验证:36 格矩阵哈希仍 b1ef55d13f8b;200 轮视图路径 ASan+LSan 无泄漏;ASan/UBSan/TSan 全净;test/gates/sweep/pycheck 全绿
+R685,v9.3.0,过程自纠:插入工具三次落点错(if 块/单行委托/跨行签名)均由断言当场拦下;正则误删函数体一次⇒从交付包恢复 q_ops.c 重做,0,KEEP,改动即验证,不攒到最后

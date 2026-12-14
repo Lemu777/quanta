@@ -1,0 +1,14 @@
+=== Quanta 性能基准 (OMP_NUM_THREADS=default, 生效线程=8) ===
+-- 纯 matmul GFLOP/s（越大越好）--
+  matmul  128 x  128 x  128 :    0.15 ms/iter     27.25 GFLOP/s
+  matmul  256 x  256 x  256 :    0.63 ms/iter     53.57 GFLOP/s
+  matmul  512 x  512 x  512 :    2.00 ms/iter    133.95 GFLOP/s
+  matmul 1024 x 1024 x 1024 :   20.15 ms/iter    106.56 GFLOP/s
+  matmul 2048 x 2048 x 2048 :  133.56 ms/iter    128.63 GFLOP/s
+  matmul   64 x 1024 x 1024 :    2.85 ms/iter     47.17 GFLOP/s
+  matmul 1024 x 1024 x   64 :    0.65 ms/iter    206.28 GFLOP/s
+  matmul  512 x 2048 x  512 :    7.19 ms/iter    149.24 GFLOP/s
+-- 端到端 MLP 训练 step（越小越好）--
+  MLP[64->256->256->1] batch=128 N=512 :   6.460 ms/step
+  MLP[128->512->512->1] batch=256 N=1024 :  26.321 ms/step
+  MLP[256->1024->1024->1] batch=512 N=4096 : 109.113 ms/step
